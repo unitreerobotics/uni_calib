@@ -8,7 +8,6 @@
 | Port already in use | The next free port is used automatically; trust the address printed in the terminal |
 | Cannot connect to the image service | Make sure TeleImager is running on the robot; check host / port on the left, or click "Detect robot & cameras" |
 | A camera is not detected | Check the camera configuration of TeleImager on the robot (see the TeleImager documentation) |
-| "The robot runs TeleImager v2.1.0 or later … not supported yet", or no cameras detected at all | The robot is running TeleImager v2.1.0 or later (not supported yet). Switch to commit `940fd69` as described in 3.1 and use a config file in that version's format |
 | Hand-eye says the URDF "matches no supported robot model" or "the joint check failed" | The robot model is not supported (or the wrong URDF was chosen), see 9.5 |
 | "Robot ID not read yet" | Check that you can SSH into the robot, or click "Detect robot & cameras" |
 | Extrinsics say inner corners must be non-square | Use a board with different horizontal / vertical square counts (e.g. 9×12), or switch to a ChArUco board |

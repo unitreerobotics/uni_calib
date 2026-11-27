@@ -9,7 +9,7 @@
 │  ├─ images/<相机>/<时间>/            采集的图像
 │  ├─ intrinsic/<相机>/<时间>/calib.json, quality.json
 │  ├─ extrinsic/head_stereo/…
-│  ├─ handeye/<left_arm|right_arm>/…
+│  ├─ handeye/<left_arm|right_arm|head>/…
 │  └─ uniclib_calibration.json         最近一次拷贝到机器人的合并文件
 ├─ intrinsic/custom/                   自定义数据内参
 ├─ extrinsic/custom/                   自定义数据外参
@@ -20,7 +20,7 @@
 
 `calib.json` 主要字段：`camera_model`（`Pinhole` / `Fisheye`，Fisheye 即 Kannala-Brandt KB4）、`image_size`（[高, 宽]）、`intrinsic`（fx, fy, cx, cy + 畸变系数）、`rms_reproj_err_px`。
 
-合并文件 `uniclib_calibration.json` 中的 `handeye` 段包含 `T_wrist_cam`（参考 link 为 `<left|right>_wrist_yaw_link`）和关节零位。
+合并文件 `uniclib_calibration.json` 中的 `handeye` 段：`left_arm` / `right_arm` 为 `T_wrist_cam`，`head` 为 `T_link_cam`；各自相对的 link 写在 `reference_link`（手腕为 `<left|right>_wrist_yaw_link`，头部见第 1 节表格），另有关节零位。
 
 ### 设置与日志
 
