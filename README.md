@@ -5,7 +5,7 @@
     <a> English </a> | <a href="README_zh-CN.md">中文</a>
   </p>
   <p align="center">
-    <img src="https://img.shields.io/badge/version-0.2.1-blue?style=flat" alt="version">
+    <img src="https://img.shields.io/badge/version-0.3.0-blue?style=flat" alt="version">
     <img src="https://img.shields.io/badge/platform-Linux%20x86__64-lightgrey?style=flat&logo=linux&logoColor=white" alt="platform">
   </p>
 </div>
@@ -27,18 +27,11 @@ UNICALIB is a camera calibration workbench for Unitree robots. Everything runs i
 * Automatic acceptance checks, a results panel, a hand-eye **3D view**, and one-click **copy to robot**
 * Interface in **中文 / English**
 
-### 🆕 New in v0.2.1
+### 🆕 New in v0.3.0
 
-* **Eye-to-hand calibration** of the head camera (G1_D / G1 / R1-A7-D / H2-D), see Section 4.7 and Section 9.6 of the detailed guide
-* Eye-to-hand supports **ChArUco boards** (the two hand-held boards may be identical and may be partly covered by the hands)
-* After each hand-eye capture the motors can be released with **no damping** or **damped** ("Motors after capture" on the page)
-* Hand-eye results state the **link they are relative to** (`reference_link` in the result files, also shown on the results page)
-* **H2-D** is supported for hand-eye calibration (eye-in-hand and eye-to-hand)
-* **Focus check** task, see Section 4.8
-* **Board parameter check**: square counts / dictionary that do not match the real board are detected, and the correct values are suggested
-* **Faster, more accurate auto-save**: the stillness check tolerates slight hand shake; blur is judged from the transition width of the board's black/white edges (independent of distance, and it catches motion blur in a single direction);
-  glare only counts edges that are "washed out" (white squares that are merely overexposed no longer trigger it); for stereo, both views must be sharp and glare-free; corners and edges are counted by where the board corners actually are, and one image can count toward several items, see Section 4.4
-* Errors are now shown as a red banner at the top of the page
+* **G1+ support** for hand-eye calibration (eye-in-hand and eye-to-hand), including its 2-DoF head — see the robot table below
+* **Autonomous capture** for hand-eye calibration: the robot drives the arm through a sequence of poses by itself and captures each group automatically, so you no longer have to position the arm and click **Capture** for every group (eye-in-hand and eye-to-hand)
+* **Tutorial videos** for hand-eye calibration in `docs/Video/` — `eyeinhand_*.mp4` and `eyetohand_*.mp4`, in Chinese and English
 
 Robots supported for hand-eye calibration ("Live from robot"):
 
@@ -46,6 +39,7 @@ Robots supported for hand-eye calibration ("Live from robot"):
 |---|---|---|---|---|
 | G1_D | `g1_d_description/g1_d.urdf` | `AGV_link` → lift → waist pitch → waist yaw → arm | `head_link` (fixed head) | Wheeled base; do not move the base |
 | G1 (29 DoF) | `g1_description/g1_29dof_rev_1_0.urdf` | `pelvis` → waist yaw / roll / pitch → arm | `head_link` (fixed head) | Torso must be fixed (hung or propped); waist-locked versions not supported yet |
+| G1+ | `g1_pl_description/g1_pl.urdf` | `pelvis` → waist yaw / roll / pitch → arm | `head_link` (2-DoF head: neck pitch / yaw) | Bipedal; torso must be fixed (hung or propped) |
 | R1-A7-D | `r1_d_description/r1_d_with_dex1_1.urdf` | `base_link` → lift → waist yaw → arm | `head_yaw_Link` (head pitch / yaw) | Enters zero-torque mode at the start |
 | H2-D | `h2_d_description/h2d.urdf` | `base_link` → waist pitch → arm (lift taken as 0) | `head_yaw_link` (head pitch / yaw) | The lift must not move during capture; the motion-control service does not need to be released |
 
@@ -62,10 +56,11 @@ Robots that cannot use "Live from robot" for hand-eye calibration can use "Custo
 
 ```
 uni_clib/
-├─ UNICALIB-0.2.1-x86_64.AppImage          the calibration workbench (single file, no installation)
-├─ UNICALIB-0.2.1-x86_64.AppImage.sha256   checksum
-├─ urdf/                                   URDFs + meshes for hand-eye calibration (G1 / G1_D / R1-A7-D / H2-D), see urdf/README.md
+├─ UNICALIB-0.3.0-x86_64.AppImage          the calibration workbench (single file, no installation)
+├─ UNICALIB-0.3.0-x86_64.AppImage.sha256   checksum
+├─ urdf/                                   URDFs + meshes for hand-eye calibration (G1 / G1+ / G1_D / R1-A7-D / H2-D), see urdf/README.md
 ├─ docs/images/                            images used in this document (en/ = English UI versions)
+├─ docs/Video/                             hand-eye calibration tutorial videos (eye-in-hand / eye-to-hand, 中文 / English)
 ├─ README.md                               English documentation (this file)
 └─ README_zh-CN.md                         Chinese documentation
 ```
@@ -78,9 +73,9 @@ git lfs install
 git clone https://github.com/unitreerobotics/uni_calib.git
 cd uni_calib
 git lfs pull
-sha256sum -c UNICALIB-0.2.1-x86_64.AppImage.sha256   # optional: verify the download
-chmod +x UNICALIB-0.2.1-x86_64.AppImage
-./UNICALIB-0.2.1-x86_64.AppImage    # or double-click the AppImage
+sha256sum -c UNICALIB-0.3.0-x86_64.AppImage.sha256   # optional: verify the download
+chmod +x UNICALIB-0.3.0-x86_64.AppImage
+./UNICALIB-0.3.0-x86_64.AppImage    # or double-click the AppImage
 ```
 
 To get a specific version:
@@ -91,11 +86,11 @@ git lfs install
 git clone https://github.com/unitreerobotics/uni_calib.git
 cd uni_calib
 git fetch --tags
-git checkout v0.2.1
+git checkout v0.3.0
 git lfs pull
 
-chmod +x UNICALIB-0.2.1-x86_64.AppImage
-./UNICALIB-0.2.1-x86_64.AppImage    # or double-click the AppImage
+chmod +x UNICALIB-0.3.0-x86_64.AppImage
+./UNICALIB-0.3.0-x86_64.AppImage    # or double-click the AppImage
 ```
 
 ### 2.3 Requirements
@@ -268,6 +263,7 @@ The camera moves with the arm and the board stays fixed, so **the capture strate
 * With "Joint offset compensation" on, every joint must move noticeably (the left panel shows which joints need more rotation)
 * After clicking **Capture** for each group, let go and do not touch the arm. At least 15 groups are needed before you can finish and calibrate (20 with joint offset compensation); 15–20 are recommended
 * **Motors after capture**: how the motors are released after each group. **No damping** (default) makes it easy to change the pose, but a raised arm may drop when you let go, so support it; **damped** feels stiff to move, and the arm is less likely to drop
+* **Autonomous capture**: instead of positioning the arm by hand and clicking **Capture** for each group, you can let the robot drive the arm through a sequence of poses by itself and capture each group automatically (see the video in `docs/Video/eyeinhand_*.mp4`). Autonomous capture requires a **ChArUco board of at least 7×10 squares, 35 mm per square** (or larger)
 
 Suggested order: camera looking straight down at the board → tilt the wrist forward / backward / left / right by 20°–35°, one group each → from these poses, roll about the line of sight by ±30°–45° → change height and position, and repeat.
 
@@ -283,8 +279,9 @@ Under "Hand-eye", set "Mode" to **Eye-to-hand**.
   If usable results exist both on the robot and locally, a dialog lets you choose
 * **Capture**: as for eye-in-hand — pose both arms with the boards facing the head camera, then click **Capture**; during the capture both arms, the waist yaw and the head joints are held, **do not touch them**
 * **Poses**: rotate the wrists a lot and about different axes between groups (as in Section 4.6). The board is usually small in the head image, so bring it as close to the camera as you can; squares under about 12 px trigger a "board is small" hint.
-  On robots with a movable head (R1-A7-D, H2-D), change the head pitch and yaw over several steps, otherwise the result is only reliable near the head pose used during capture; a G1 must be hung up or propped, as for eye-in-hand
+  On robots with a movable head (R1-A7-D, H2-D, G1+), change the head pitch and yaw over several steps, otherwise the result is only reliable near the head pose used during capture; a G1 must be hung up or propped, as for eye-in-hand
 * At least 15 groups (20 with joint offset compensation); the right view is not used for solving, only for checking
+* **Autonomous capture**: as for eye-in-hand, you can let the robot drive the arms through a sequence of poses by itself and capture each group automatically (see the video in `docs/Video/eyetohand_*.mp4`). A **6×8, 20 mm ChArUco board** works best here — avoid boards that are much larger or smaller
 * **Custom data**: camera fixed, board mounted on the end effector; provide the image folder, an end-effector pose file (the end-effector pose in a reference frame that is **fixed relative to the camera**, same format as eye-in-hand) and the camera intrinsics file; for stereo data, right-view images and the stereo extrinsics can be added for checking
 * The calibration result has a **3D view**: the whole robot, the head camera with its field of view, and the boards in both hands, with errors shown group by group. For step-by-step instructions see [Section 9.6](docs/en/09-handeye.md#96-eye-to-hand-head-camera)
 

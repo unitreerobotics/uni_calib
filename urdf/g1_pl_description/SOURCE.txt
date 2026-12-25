@@ -1,0 +1,1 @@
+来源: unitreerobotics/unitree_ros@de7f712 robots/g1_description/g1_pl.urdf（2 自由度头部版本，未修改；网格只取 URDF 引用到的文件）

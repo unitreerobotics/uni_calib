@@ -260,12 +260,12 @@
   </joint>
   <link name="right_wrist_pitch_link">
     <inertial>
-      <origin xyz="0.06511306 0.03175232 0.00231986" rpy="0 0 0"/>
+      <origin xyz="0.02410006 0.03175232 0.00131986" rpy="0 0 0"/>
       <mass value="0.61583659"/>
       <inertia ixx="0.00040172" ixy="9.63E-06" ixz="4E-06" iyy="0.0004185" iyz="9.4E-07" izz="0.00041927"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="-0.041013 0 -0.001" rpy="0 0 0"/>
       <geometry>
         <mesh filename="meshes/right_small_arm_pitch_link.stl"/>
       </geometry>
@@ -274,17 +274,17 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="-0.041013 0 -0.001" rpy="0 0 0"/>
       <geometry>
         <mesh filename="meshes/right_small_arm_pitch_link.stl"/>
       </geometry>
     </collision>
   </link>
   <joint name="right_wrist_pitch_joint" type="revolute">
-    <origin xyz="0.037994 -0.031144 0.00045104" rpy="0 0 0"/>
+    <origin xyz="0.079007 -0.031144 0.00145104" rpy="0 0 0"/>
     <parent link="right_wrist_roll_link"/>
     <child link="right_wrist_pitch_link"/>
-    <axis xyz="-0.00085677 0.99993 0.011791"/>
+    <axis xyz="0 1 0"/>
     <limit lower="-0.576" upper="0.576" effort="10" velocity="37.7"/>
   </joint>
   <link name="right_wrist_yaw_link">
@@ -310,10 +310,10 @@
     </collision>
   </link>
   <joint name="right_wrist_yaw_joint" type="revolute">
-    <origin xyz="0.072574 0.031041 -0.00079054" rpy="0 0 0"/>
+    <origin xyz="0.031561 0.031041 -0.00179054" rpy="0 0 0"/>
     <parent link="right_wrist_pitch_link"/>
     <child link="right_wrist_yaw_link"/>
-    <axis xyz="0.0042346 0.00012806 0.99999"/>
+    <axis xyz="0 0 1"/>
     <limit lower="-1.22" upper="1.22" effort="10" velocity="37.7"/>
   </joint>
   <!-- Dex11 hand (from g1_29dof_mode_15_with_dex1_1.urdf) -->
@@ -549,12 +549,12 @@
   </joint>
   <link name="left_wrist_pitch_link">
     <inertial>
-      <origin xyz="0.06510927 -0.03176065 0.00235463" rpy="0 0 0"/>
+      <origin xyz="0.02409627 -0.03176065 0.00135463" rpy="0 0 0"/>
       <mass value="0.61525753"/>
       <inertia ixx="0.00040102" ixy="-9.65E-06" ixz="3.88E-06" iyy="0.00041766" iyz="-9.3E-07" izz="0.000419"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="-0.041013 0 -0.001" rpy="0 0 0"/>
       <geometry>
         <mesh filename="meshes/left_small_arm_pitch_link.stl"/>
       </geometry>
@@ -563,17 +563,17 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="-0.041013 0 -0.001" rpy="0 0 0"/>
       <geometry>
         <mesh filename="meshes/left_small_arm_pitch_link.stl"/>
       </geometry>
     </collision>
   </link>
   <joint name="left_wrist_pitch_joint" type="revolute">
-    <origin xyz="0.037994 0.031144 0.00045104" rpy="0 0 0"/>
+    <origin xyz="0.079007 0.031144 0.00145104" rpy="0 0 0"/>
     <parent link="left_wrist_roll_link"/>
     <child link="left_wrist_pitch_link"/>
-    <axis xyz="-0.00085677 0.99993 0.011791"/>
+    <axis xyz="0 1 0"/>
     <limit lower="-0.576" upper="0.576" effort="10" velocity="37.7"/>
   </joint>
   <link name="left_wrist_yaw_link">
@@ -599,10 +599,10 @@
     </collision>
   </link>
   <joint name="left_wrist_yaw_joint" type="revolute">
-    <origin xyz="0.069283 -0.031045 -0.0006247" rpy="0 0 0"/>
+    <origin xyz="0.02827 -0.031045 -0.0016247" rpy="0 0 0"/>
     <parent link="left_wrist_pitch_link"/>
     <child link="left_wrist_yaw_link"/>
-    <axis xyz="0.0042346 -0.00012806 0.99999"/>
+    <axis xyz="0 0 1"/>
     <limit lower="-1.22" upper="1.22" effort="10" velocity="37.7"/>
   </joint>
   <!-- Dex11 hand (from g1_29dof_mode_15_with_dex1_1.urdf) -->

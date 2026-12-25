@@ -5,7 +5,7 @@
     <a href="README.md"> English </a> | <a >中文</a>
   </p>
   <p align="center">
-    <img src="https://img.shields.io/badge/version-0.2.1-blue?style=flat" alt="version">
+    <img src="https://img.shields.io/badge/version-0.3.0-blue?style=flat" alt="version">
     <img src="https://img.shields.io/badge/platform-Linux%20x86__64-lightgrey?style=flat&logo=linux&logoColor=white" alt="platform">
   </p>
 </div>
@@ -27,18 +27,11 @@ UNICALIB 是宇树（Unitree）机器人相机标定工作台：在浏览器中�
 * 标定结果自动验收，结果面板、手眼 **3D 查看**，并可一键**拷贝到机器人**
 * 界面支持 **中文 / English** 切换
 
-### 🆕 v0.2.1 新功能
+### 🆕 v0.3.0 新功能
 
-* **眼在手外手眼标定**（头部相机，支持 G1_D / G1 / R1-A7-D / H2-D），见 4.7 节与详细文档第 9.6 节
-* 眼在手外支持 **ChArUco 板**（两只手上的板可以相同，允许被手挡住一部分）
-* 手眼采集后电机的释放方式可选 **无阻尼 / 有阻尼**（页面“采集后电机”）
-* 手眼结果写明**相对的 link**（结果文件的 `reference_link`，结果页同时显示）
-* **H2-D** 支持手眼标定（眼在手上 / 眼在手外）
-* **对焦检查**任务，见 4.8 节
-* **标定板参数自检**：所填方格数 / 字典与实物不符时自动发现并给出建议值
-* **自动保存更快、更准**：静止判定容忍手持轻微抖动；模糊按标定板黑白边缘的过渡宽度判断（与远近无关，能识别单方向运动模糊）；
-  反光只算被“洗白”的黑白边（白格整体过曝不再误报）；双目左右两目都要清晰无反光；四角、四边按角点实际位置计，一张图可同时计入多项，见 4.4 节
-* 报错改为页面顶部红色提示
+* **G1+ 机型支持**手眼标定（眼在手上 / 眼在手外），含 2 自由度头部——见下方机型表
+* 手眼标定**自主采集**：机器人自动带动手臂走完一组姿态并逐组自动采集，无需每组手动摆位再点 **采集**（眼在手上 / 眼在手外均支持）
+* `docs/Video/` 提供手眼标定**教学视频**（`eyeinhand_*.mp4`、`eyetohand_*.mp4`，中英文）
 
 手眼标定（机器人实时采集）支持的机型：
 
@@ -46,6 +39,7 @@ UNICALIB 是宇树（Unitree）机器人相机标定工作台：在浏览器中�
 |---|---|---|---|---|
 | G1_D | `g1_d_description/g1_d.urdf` | `AGV_link` → 升降 → 腰部俯仰 → 腰部左右转 → 手臂 | `head_link`（头部固定） | 轮式底盘，底盘不要移动 |
 | G1（29 自由度） | `g1_description/g1_29dof_rev_1_0.urdf` | `pelvis` → 腰 yaw / roll / pitch → 手臂 | `head_link`（头部固定） | 机身必须固定（吊起或靠稳）；锁腰版本暂不支持 |
+| G1+ | `g1_pl_description/g1_pl.urdf` | `pelvis` → 腰 yaw / roll / pitch → 手臂 | `head_link`（2 自由度头部：俯仰 / 左右转） | 双足；机身必须固定（吊起或靠稳） |
 | R1-A7-D | `r1_d_description/r1_d_with_dex1_1.urdf` | `base_link` → 升降 → 腰部左右转 → 手臂 | `head_yaw_Link`（头部俯仰 / 左右转） | 开始时进入零力距模式 |
 | H2-D | `h2_d_description/h2d.urdf` | `base_link` → 腰部俯仰 → 手臂（升降按 0 处理） | `head_yaw_link`（头部俯仰 / 左右转） | 采集中升降不能动；不需要释放运控服务 |
 
@@ -62,10 +56,11 @@ UNICALIB 是宇树（Unitree）机器人相机标定工作台：在浏览器中�
 
 ```
 uni_clib/
-├─ UNICALIB-0.2.1-x86_64.AppImage          标定工作台（单文件，免安装）
-├─ UNICALIB-0.2.1-x86_64.AppImage.sha256   校验和
-├─ urdf/                                   手眼标定用 URDF 与网格（G1 / G1_D / R1-A7-D / H2-D），见 urdf/README_zh-CN.md
+├─ UNICALIB-0.3.0-x86_64.AppImage          标定工作台（单文件，免安装）
+├─ UNICALIB-0.3.0-x86_64.AppImage.sha256   校验和
+├─ urdf/                                   手眼标定用 URDF 与网格（G1 / G1+ / G1_D / R1-A7-D / H2-D），见 urdf/README_zh-CN.md
 ├─ docs/images/                            本说明使用的图片（en/ 为英文界面版本）
+├─ docs/Video/                             手眼标定教学视频（眼在手上 / 眼在手外，中文 / English）
 ├─ README.md                               英文说明
 └─ README_zh-CN.md                         中文说明（本文件）
 ```
@@ -78,9 +73,9 @@ git lfs install
 git clone https://github.com/unitreerobotics/uni_calib.git
 cd uni_calib
 git lfs pull
-sha256sum -c UNICALIB-0.2.1-x86_64.AppImage.sha256   # 可选：校验下载是否完整
-chmod +x UNICALIB-0.2.1-x86_64.AppImage
-./UNICALIB-0.2.1-x86_64.AppImage #或者双击AppImage
+sha256sum -c UNICALIB-0.3.0-x86_64.AppImage.sha256   # 可选：校验下载是否完整
+chmod +x UNICALIB-0.3.0-x86_64.AppImage
+./UNICALIB-0.3.0-x86_64.AppImage #或者双击AppImage
 ```
 
 如需获取指定版本：
@@ -91,11 +86,11 @@ git lfs install
 git clone https://github.com/unitreerobotics/uni_calib.git
 cd uni_calib
 git fetch --tags
-git checkout v0.2.1
+git checkout v0.3.0
 git lfs pull
 
-chmod +x UNICALIB-0.2.1-x86_64.AppImage
-./UNICALIB-0.2.1-x86_64.AppImage    #或者双击AppImage
+chmod +x UNICALIB-0.3.0-x86_64.AppImage
+./UNICALIB-0.3.0-x86_64.AppImage    #或者双击AppImage
 ```
 
 ### 2.3 系统要求
@@ -268,6 +263,7 @@ UNICALIB 向配置端口（默认 60000）请求相机配置，再按每路相�
 * 开启“关节零位补偿”时，各关节都要有明显转动（左侧会提示哪些关节“请多转动”）
 * 每组点 **采集** 后松手、不要碰手臂；至少 15 组才能结束并标定（开启零位补偿时 20 组），建议 15–20 组
 * **采集后电机**：每组采完电机的释放方式。**无阻尼**（默认）换姿态省力，但抬高的手臂松开后可能下落，请扶住；**有阻尼**推起来发涩，手臂不容易掉
+* **自主采集**：除了手动摆好手臂、每组点 **采集**，也可以让机器人自动带动手臂走完一组姿态并逐组自动采集（演示见 `docs/Video/eyeinhand_*.mp4`）。自主采集需使用**不小于 7×10、方格边长 35 mm 的 ChArUco 板**（或更大）
 
 参考顺序：相机从正上方看板 → 依次向前 / 后 / 左 / 右倾斜手腕 20°–35° 各拍一组 → 在这些姿态上再绕视线旋转 ±30°–45° → 改变高度和位置重复。
 
@@ -283,8 +279,9 @@ UNICALIB 向配置端口（默认 60000）请求相机配置，再按每路相�
   机器人上和本地都有可用结果时会弹窗让你选择
 * **采集**：与眼在手上相同，摆好两只手臂、让板朝向头部相机后点 **采集**；采集期间两只手臂、腰部左右转和头部关节会使能保持，**请勿触碰**
 * **姿态**：每组之间手腕转动要大、方向要多样（同 4.6 节）；板在头部画面中通常较小，尽量靠近相机，方格小于约 12 像素时会提示“标定板偏小”。
-  头部可动的机型（R1-A7-D、H2-D）请把头部俯仰、左右转各改变几档，否则结果只在采集时的头部姿态附近可靠；G1 与眼在手上一样，机身要吊起或靠稳
+  头部可动的机型（R1-A7-D、H2-D、G1+）请把头部俯仰、左右转各改变几档，否则结果只在采集时的头部姿态附近可靠；G1 与眼在手上一样，机身要吊起或靠稳
 * 至少 15 组（开启关节零位补偿时 20 组）；右目不参与求解，只用来检验
+* **自主采集**：与眼在手上一样，可让机器人自动带动双臂走完一组姿态并逐组自动采集（演示见 `docs/Video/eyetohand_*.mp4`）。建议使用 **6×8、20 mm 的 ChArUco 板**，不宜过大或过小
 * **自定义数据**：相机固定、标定板装在末端，提供图像目录、末端位姿文件（末端在一个**相对相机固定**的参考坐标系下的位姿，格式同眼在手上）和相机内参文件；双目数据可另加右目图像与双目外参用于检验
 * 标定结果可以 **3D 查看**：全身、头部相机与视场、两只手上的板，可逐组查看误差。操作步骤见 [9.6 节](docs/09-handeye.md#96-眼在手外头部相机)
 
