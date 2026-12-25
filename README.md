@@ -31,7 +31,7 @@ UNICALIB is a camera calibration workbench for Unitree robots. Everything runs i
 
 * **G1+ support** for hand-eye calibration (eye-in-hand and eye-to-hand), including its 2-DoF head — see the robot table below
 * **Autonomous capture** for hand-eye calibration: the robot drives the arm through a sequence of poses by itself and captures each group automatically, so you no longer have to position the arm and click **Capture** for every group (eye-in-hand and eye-to-hand)
-* **Tutorial videos** for hand-eye calibration in `docs/Video/` — `eyeinhand_*.mp4` and `eyetohand_*.mp4`, in Chinese and English
+* **Tutorial videos** for hand-eye calibration: [eye-in-hand (English)](docs/Video/eyeinhand_en.mp4) · [中文](docs/Video/eyeinhand_zh.mp4), [eye-to-hand (English)](docs/Video/eyetohand_en.mp4) · [中文](docs/Video/eyetohand_zh.mp4)
 
 Robots supported for hand-eye calibration ("Live from robot"):
 
@@ -263,7 +263,7 @@ The camera moves with the arm and the board stays fixed, so **the capture strate
 * With "Joint offset compensation" on, every joint must move noticeably (the left panel shows which joints need more rotation)
 * After clicking **Capture** for each group, let go and do not touch the arm. At least 15 groups are needed before you can finish and calibrate (20 with joint offset compensation); 15–20 are recommended
 * **Motors after capture**: how the motors are released after each group. **No damping** (default) makes it easy to change the pose, but a raised arm may drop when you let go, so support it; **damped** feels stiff to move, and the arm is less likely to drop
-* **Autonomous capture**: instead of positioning the arm by hand and clicking **Capture** for each group, you can let the robot drive the arm through a sequence of poses by itself and capture each group automatically (see the video in `docs/Video/eyeinhand_*.mp4`). Autonomous capture requires a **ChArUco board of at least 7×10 squares, 35 mm per square** (or larger)
+* **Autonomous capture**: instead of positioning the arm by hand and clicking **Capture** for each group, you can let the robot drive the arm through a sequence of poses by itself and capture each group automatically (video: [English](docs/Video/eyeinhand_en.mp4) · [中文](docs/Video/eyeinhand_zh.mp4)). Autonomous capture requires a **ChArUco board of at least 7×10 squares, 35 mm per square** (or larger)
 
 Suggested order: camera looking straight down at the board → tilt the wrist forward / backward / left / right by 20°–35°, one group each → from these poses, roll about the line of sight by ±30°–45° → change height and position, and repeat.
 
@@ -281,7 +281,7 @@ Under "Hand-eye", set "Mode" to **Eye-to-hand**.
 * **Poses**: rotate the wrists a lot and about different axes between groups (as in Section 4.6). The board is usually small in the head image, so bring it as close to the camera as you can; squares under about 12 px trigger a "board is small" hint.
   On robots with a movable head (R1-A7-D, H2-D, G1+), change the head pitch and yaw over several steps, otherwise the result is only reliable near the head pose used during capture; a G1 must be hung up or propped, as for eye-in-hand
 * At least 15 groups (20 with joint offset compensation); the right view is not used for solving, only for checking
-* **Autonomous capture**: as for eye-in-hand, you can let the robot drive the arms through a sequence of poses by itself and capture each group automatically (see the video in `docs/Video/eyetohand_*.mp4`). A **6×8, 20 mm ChArUco board** works best here — avoid boards that are much larger or smaller
+* **Autonomous capture**: as for eye-in-hand, you can let the robot drive the arms through a sequence of poses by itself and capture each group automatically (video: [English](docs/Video/eyetohand_en.mp4) · [中文](docs/Video/eyetohand_zh.mp4)). A **6×8, 20 mm ChArUco board** works best here — avoid boards that are much larger or smaller
 * **Custom data**: camera fixed, board mounted on the end effector; provide the image folder, an end-effector pose file (the end-effector pose in a reference frame that is **fixed relative to the camera**, same format as eye-in-hand) and the camera intrinsics file; for stereo data, right-view images and the stereo extrinsics can be added for checking
 * The calibration result has a **3D view**: the whole robot, the head camera with its field of view, and the boards in both hands, with errors shown group by group. For step-by-step instructions see [Section 9.6](docs/en/09-handeye.md#96-eye-to-hand-head-camera)
 
